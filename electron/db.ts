@@ -221,6 +221,9 @@ export function openDatabase(filename: string): KanbanDb {
     createProject(rawName) {
       const name = cleanName(rawName, '项目名称')
       return tx(() => {
+        const existing = db.prepare('SELECT 1 FROM projects WHERE name = ? LIMIT 1').get(name)
+        if (existing) throw new DbError('项目名称已存在')
+
         const next = db
           .prepare('SELECT COALESCE(MAX(position), -1) + 1 AS next FROM projects')
           .get() as unknown as { next: number }
