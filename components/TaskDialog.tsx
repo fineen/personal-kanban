@@ -92,7 +92,10 @@ export default function TaskDialog({
         if (event.target === event.currentTarget && !saving) onClose()
       }}
     >
-      <form onSubmit={submit} className="w-full max-w-lg rounded-xl bg-white p-5 shadow-xl">
+      <form
+        onSubmit={submit}
+        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-white p-6 shadow-xl"
+      >
         <div className="flex items-center justify-between">
           <h2 className="text-base font-semibold text-slate-900">{task ? '编辑任务' : '新建任务'}</h2>
           <button
@@ -160,11 +163,11 @@ export default function TaskDialog({
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-slate-600">内容</span>
             <textarea
-              rows={5}
+              rows={12}
               value={content}
               onChange={(event) => setContent(event.target.value)}
               placeholder="补充任务描述或备注（选填）"
-              className={`${inputClass} resize-none`}
+              className={`${inputClass} min-h-[240px] resize-y`}
             />
           </label>
         </div>
