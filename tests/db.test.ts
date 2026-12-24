@@ -30,6 +30,17 @@ describe('项目', () => {
     expect(() => db.createProject('   ')).toThrowError('项目名称不能为空')
   })
 
+  it('拒绝同名项目并保留现有记录', () => {
+    const existing = db.createProject('项目 A')
+
+    expect(() => db.createProject('  项目 A  ')).toThrowError(new DbError('项目名称已存在'))
+    expect(db.listProjects()).toEqual([existing])
+
+    const distinct = db.createProject('项目 a')
+    expect(distinct).toMatchObject({ name: '项目 a', position: 1 })
+    expect(db.listProjects()).toEqual([existing, distinct])
+  })
+
   it('删除项目时一并删除阶段与任务', () => {
     const project = db.createProject('项目')
     const stage = db.createStage(project.id, '规划中')
